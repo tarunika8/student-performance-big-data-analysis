@@ -1,0 +1,5 @@
+build/
+output/
+*.class
+*.jar
+*.log
