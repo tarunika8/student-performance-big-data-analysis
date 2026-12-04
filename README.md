@@ -11,7 +11,8 @@ Although the project uses a relatively small dataset, the primary objective was 
 - Apache Hadoop – Distributed data storage using HDFS and parallel processing using MapReduce.
 - Apache Hive – SQL-based querying and analytical processing.
 - Java – Implementation of Mapper and Reducer classes.
-- Python – Dataset generation.
+- Python – Dataset generation and Spark analysis using PySpark.
+- Apache Spark – Distributed data processing and analytical queries.
 
 ## What I Learned
 
@@ -46,10 +47,50 @@ I explored:
 
 ## Key Takeaway
 
-This project helped me understand how Big Data technologies work behind the scenes, from storing data in HDFS to processing it using MapReduce and performing analytical queries through Hive.
+This project helped me understand how Big Data technologies work behind the scenes, from storing data in HDFS to processing it using MapReduce, Hive, and Spark.
 
 More importantly, it helped me understand why different tools are used in the Big Data ecosystem and how higher-level tools such as Hive simplify data analysis by abstracting the underlying processing complexity.
 
-## Project Status
+### 3. Apache Spark
 
-Completed Hadoop and Hive learning milestones. Further exploration with Apache Spark is planned.
+I extended the project by implementing the same analytical tasks using Apache Spark with PySpark.
+
+Spark reads the cleaned student dataset from HDFS and performs data analysis using DataFrame operations.
+
+The analyses include:
+- Student count by department.
+- Average marks by department.
+- Department-wise pass percentage.
+- Grade distribution.
+- Attendance vs academic performance.
+- Department-wise high performers.
+
+## Hive vs Spark Performance Comparison
+
+I compared the execution time of four matching analytical queries using Hive (MapReduce) and Spark.
+
+| Analysis | Hive (seconds) | Spark (seconds) | Approx. speedup |
+|---|---:|---:|---:|
+| Average marks by department | 49.51 | 2.39 | 20.7x |
+| Grade distribution | 105.00 | 1.08 | 97.2x |
+| Attendance vs academic performance | 28.56 | 1.27 | 22.5x |
+| Department-wise high performers | 51.17 | 1.06 | 48.3x |
+
+### Performance Visualization
+
+![Hive vs Spark Performance Comparison](docs/images/hive-vs-spark-comparison.png)
+
+### Benchmark Notes
+
+- Dataset: 10,000 synthetic student records.
+- Hadoop and HDFS were configured in pseudo-distributed mode on a single laptop.
+- Spark was executed in local mode using `local[*]`.
+- Spark session startup took approximately 12.47 seconds and is excluded from the individual query timings.
+- Spark queries were executed within the same application, while Hive timings include MapReduce job execution overhead.
+- These are observed results from this setup, not a perfectly controlled benchmark. Actual performance may vary with hardware, data size, configuration, and execution environment.
+
+Detailed benchmark measurements are available in [`spark/benchmark_results.csv`](spark/benchmark_results.csv).
+
+## Updated Project Status
+
+Hadoop, Hive, and Spark implementation completed. The project demonstrates HDFS storage, MapReduce processing, SQL-based analysis with Hive, DataFrame-based processing with Spark, and an experimental comparison of their query execution times.
